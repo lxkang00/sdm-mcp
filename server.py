@@ -853,8 +853,10 @@ def h_quick_snapshot(args: dict[str, Any]) -> str:
 
     func = conn.safe_query(":FUNCtion?", "?")
     reading = conn.safe_query(":FETCh?", "?")
-    nplc = conn.safe_query(f":{_func_path(func)}:NPLC?", "?")
-    az = conn.safe_query(f":{_func_path(func)}:AZ?", "?")
+    # func is the long-form name from :FUNCtion? (e.g. "VOLTage:DC")
+    # Build SENSe path directly — do NOT use _func_path which expects short form
+    nplc = conn.safe_query(f":SENSe:{func}:NPLC?", "?")
+    az = conn.safe_query(f":SENSe:{func}:AZ?", "?")
 
     lines.append(f"Function: {func}")
     lines.append(f"Reading: {reading}")
