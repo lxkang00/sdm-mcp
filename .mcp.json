@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sdm-dmm": {
+      "command": "python",
+      "args": ["server.py"],
+      "description": "Siglent SDM3055X-E Digital Multimeter - remote control via TCP/IP (SCPI port 5024)"
+    }
+  }
+}
